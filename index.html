@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Purrfect Adoption Center - Premium luxury cat adoption platform. Find your perfect companion.">
+  <title>Purrfect Adoption Center | Premium Cat Adoption</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       LOADING SCREEN
+       ========================================== -->
+  <div id="loading-screen" role="status" aria-label="Loading website">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <i class="fas fa-cat"></i>
+        <span>Purrfect</span>
+      </div>
+      <div class="loader-bar-container">
+        <div class="loader-bar"></div>
+      </div>
+      <p class="loader-text">Preparing your experience...</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       CUSTOM CURSOR GLOW
+       ========================================== -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== -->
+  <header>
+    <nav role="navigation" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="Purrfect Adoption Center Home">
+        <i class="fas fa-cat"></i>
+        <span>Purrfect</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a href="#featured" role="menuitem" class="nav-link">Kittens</a></li>
+        <li role="none"><a href="#statistics" role="menuitem" class="nav-link">Impact</a></li>
+        <li role="none"><a href="#about" role="menuitem" class="nav-link">About</a></li>
+        <li role="none"><a href="#testimonials" role="menuitem" class="nav-link">Stories</a></li>
+        <li role="none"><a href="#contact" role="menuitem" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <button class="icon-btn magnetic" id="search-toggle" aria-label="Open search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="icon-btn magnetic" id="favorites-toggle" aria-label="View favorites">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="fav-count">0</span>
+        </button>
+        <button class="icon-btn magnetic" id="theme-toggle" aria-label="Toggle dark or light mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="hamburger magnetic" id="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation menu">
+      <ul class="mobile-nav-links">
+        <li><a href="#featured">Kittens</a></li>
+        <li><a href="#statistics">Impact</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Stories</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay" role="search">
+      <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search kittens by name or breed..." 
+          aria-label="Search kittens"
+          autocomplete="off"
+        >
+        <button class="search-close" id="search-close" aria-label="Close search">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN CONTENT
+       ========================================== -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="hero" aria-label="Welcome hero section">
+      <canvas id="particles-canvas" aria-hidden="true"></canvas>
+      
+      <div class="hero-content">
+        <p class="hero-tag reveal">Welcome to Purrfect</p>
+        <h1 class="hero-title reveal">
+          <span class="gradient-text">Adopt</span><br>
+          Happiness
+        </h1>
+        <p class="hero-subtitle reveal" id="typing-text" aria-live="polite"></p>
+        
+        <div class="hero-cta reveal">
+          <a href="#featured" class="btn-primary magnetic color-cycle" onclick="createRipple(this, event)">
+            <i class="fas fa-paw"></i> Browse Kittens
+          </a>
+          <a href="#about" class="btn-secondary magnetic">Our Mission</a>
+        </div>
+
+        <div class="hero-image parallax" data-speed="0.2" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&h=600&fit=crop" alt="Beautiful white Persian cat floating elegantly">
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- FEATURED KITTENS (E-COMMERCE GRID) -->
+    <section id="featured" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">The Collection</span>
+          <h2 id="featured-heading">Featured Kittens</h2>
+          <p class="section-desc">Discover our curated selection of adorable companions waiting for their forever home</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter kittens by breed">
+          <button class="filter-btn active" data-filter="all" onclick="filterCats('all', this)">All</button>
+          <button class="filter-btn" data-filter="Persian" onclick="filterCats('Persian', this)">Persian</button>
+          <button class="filter-btn" data-filter="Maine Coon" onclick="filterCats('Maine Coon', this)">Maine Coon</button>
+          <button class="filter-btn" data-filter="Siamese" onclick="filterCats('Siamese', this)">Siamese</button>
+          <button class="filter-btn" data-filter="Bengal" onclick="filterCats('Bengal', this)">Bengal</button>
+        </div>
+
+        <!-- Dynamic Kitten Grid -->
+        <div class="kitten-grid" id="kitten-grid" role="list" aria-label="Available kittens for adoption">
+          <!-- Cards injected by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS SECTION -->
+    <section id="statistics" aria-labelledby="stats-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Our Impact</span>
+          <h2 id="stats-heading">Making a Difference</h2>
+        </div>
+        
+        <div class="stats-grid">
+          <article class="stat-card reveal">
+            <div class="stat-icon"><i class="fas fa-home"></i></div>
+            <div class="stat-number" data-target="1247">0</div>
+            <div class="stat-label">Cats Rescued</div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
+              <div class="progress-fill" data-width="85"></div>
+            </div>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon"><i class="fas fa-heart"></i></div>
+            <div class="stat-number" data-target="892">0</div>
+            <div class="stat-label">Successful Adoptions</div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72">
+              <div class="progress-fill" data-width="72"></div>
+            </div>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon"><i class="fas fa-smile"></i></div>
+            <div class="stat-number" data-target="156">0</div>
+            <div class="stat-label">Happy Families This Month</div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+              <div class="progress-fill" data-width="60"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="about-container">
+        <div class="about-image reveal">
+          <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968ef?w=800&h=1000&fit=crop" alt="Professional caretaker holding a rescued kitten at our luxury adoption center" loading="lazy">
+          <div class="image-overlay gradient-overlay"></div>
+          <div class="floating-card glass">
+            <i class="fas fa-award"></i>
+            <div>
+              <strong>6+ Years</strong>
+              <span>of Excellence</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-content reveal">
+          <span class="section-tag">Our Story</span>
+          <h2 id="about-heading">Every Cat Deserves a Loving Home</h2>
+          <p>Founded in 2018, Purrfect Adoption Center has revolutionized the pet adoption experience. We combine luxury hospitality with compassionate care, ensuring every feline friend finds their perfect match.</p>
+          <p>Our state-of-the-art facility features temperature-controlled suites, veterinary wellness centers, and behaviorist consultations — because your future companion deserves nothing but the best.</p>
+          
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-heartbeat"></i></div>
+              <div class="feature-text">
+                <h4>Full Health Checks</h4>
+                <p>Complete veterinary screening before adoption</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-home"></i></div>
+              <div class="feature-text">
+                <h4>Home Compatibility</h4>
+                <p>Personalized matching based on your lifestyle</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="feature-text">
+                <h4>Lifetime Support</h4>
+                <p>24/7 guidance for you and your new friend</p>
+              </div>
+            </div>
+          </div>
+          
+          <a href="#contact" class="btn-primary magnetic">Meet Our Team</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS CAROUSEL -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Testimonials</span>
+          <h2 id="testimonials-heading">Happy Families</h2>
+          <p class="section-desc">Real stories from our adopted families</p>
+        </div>
+
+        <div class="testimonials-wrapper reveal">
+          <div class="testimonials-track" id="testimonials-track" role="region" aria-label="Testimonials carousel">
+            <!-- Testimonials injected by JavaScript -->
+          </div>
+          
+          <button class="carousel-btn prev" id="prev-btn" aria-label="Previous testimonial">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="carousel-btn next" id="next-btn" aria-label="Next testimonial">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Testimonial navigation">
+          <!-- Dots injected by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-container">
+          <div class="contact-info reveal">
+            <span class="section-tag">Get in Touch</span>
+            <h2 id="contact-heading">Start Your Adoption Journey</h2>
+            <p>Ready to welcome a new member to your family? Our adoption specialists are here to guide you every step of the way.</p>
+            
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <strong>Visit Us</strong>
+                  <span>Gujrat</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <div>
+                  <strong>Call Us</strong>
+                  <span>+923451223875</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <strong>Email Us</strong>
+                  <span>adopt@purrfect.com</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                  <strong>Hours</strong>
+                  <span>Mon - Sun: 10:00 AM - 8:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal glass" id="contact-form" aria-label="Contact and adoption inquiry form">
+            <h3>Send a Message</h3>
+            
+            <div class="form-group">
+              <input type="text" id="name" placeholder=" " required aria-required="true" aria-label="Your full name">
+              <label for="name">Your Name</label>
+            </div>
+            
+            <div class="form-group">
+              <input type="email" id="email" placeholder=" " required aria-required="true" aria-label="Your email address">
+              <label for="email">Email Address</label>
+            </div>
+            
+            <div class="form-group">
+              <input type="tel" id="phone" pattern="+92 [0-9]{10}" placeholder=" " aria-label="Your phone number">
+              <label for="phone">Phone Number</label>
+            </div>
+            
+            <div class="form-group">
+              <textarea id="message" rows="4" placeholder=" " required aria-required="true" aria-label="Your message"></textarea>
+              <label for="message">Tell Us About Your Ideal Companion</label>
+            </div>
+            
+            <button type="submit" class="btn-primary submit-btn magnetic color-cycle" onclick="createRipple(this, event)">
+              Send Message <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+
+          <div class="map-placeholder reveal" aria-label="Map showing our Beverly Hills location">
+            <div class="map-gradient"></div>
+            <div class="map-pin">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Beverly Hills, CA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <i class="fas fa-cat"></i>
+            <span>Purrfect</span>
+          </a>
+          <p>Premium luxury cat adoption. Finding forever homes for every feline friend through compassion, care, and excellence.</p>
+          <div class="social-links">
+            <a href="#" class="magnetic" aria-label="Visit our Facebook page"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="magnetic" aria-label="Visit our Instagram page"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="magnetic" aria-label="Visit our Twitter page"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="magnetic" aria-label="Visit our YouTube channel"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <nav class="footer-links" aria-label="Footer quick links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#featured">Browse Kittens</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#testimonials">Success Stories</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Support -->
+        <nav class="footer-links" aria-label="Footer support links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Adoption Process</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Health Guarantee</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </nav>
+
+        <!-- Newsletter -->
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe for new arrivals, adoption stories, and exclusive updates.</p>
+          <form class="newsletter-form" id="newsletter-form" aria-label="Newsletter subscription">
+            <input type="email" placeholder="Enter your email" required aria-label="Email for newsletter subscription">
+            <button type="submit" class="magnetic" aria-label="Subscribe to newsletter">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Purrfect Adoption Center. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
